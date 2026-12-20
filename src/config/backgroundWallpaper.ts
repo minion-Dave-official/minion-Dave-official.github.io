@@ -73,7 +73,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 是否启用主页横幅文字
 			enable: true,
 			// 主页横幅主标题
-			title: "Lovely firefly!",
+			title: "minion-Dave's Blog",
 			// 主页横幅主标题字体大小
 			titleSize: "4.5rem",
 			// 主页横幅副标题
@@ -101,36 +101,56 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			},
 			// 是否显示标题下方的链接图标
 			linksEnable: true,
-			// 首页横幅标题下方的链接图标（可选，支持 showName 显示文字）
-			// 图标支持 Iconify 格式：fa7-brands:github、fa7-solid:envelope、mdi:rss 等
+			// 首页横幅标题下方的链接图标
 			links: [
 				{
 					name: "GitHub",
 					icon: "fa7-brands:github",
-					url: "https://github.com/CuteLeaf/Firefly",
-					showName: true,
+					url: "https://github.com/minion-Dave-official",
+					showName: false,
 				},
 				{
 					name: "Email",
 					icon: "fa7-solid:envelope",
-					url: "mailto:xiaye@msn.com",
+					url: "mailto:minion-dave@qq.com",
+					showName: false,
 				},
 				{
-					name: "Sponsor",
-					icon: "material-symbols:favorite",
-					url: "https://blog.cuteleaf.cn/sponsor/",
+					name: "Youtube",
+					icon: "fa7-brands:youtube",
+					url: "https://www.youtube.com/@minion-Dave",
+					showName: false,
+				},
+				{
+					name: "X (Twitter)",
+					icon: "fa7-brands:x-twitter",
+					url: "https://X.com/minion_Dave67",
+					showName: false,
+				},
+				{
+					name: "Reddit",
+					icon: "fa7-brands:reddit",
+					url: "https://www.reddit.com/user/Visual_Army_4927/",
+					showName: false,
 				},
 				{
 					name: "RSS",
 					icon: "fa7-solid:rss",
 					url: "/rss/",
+					showName: false,
 				},
-			],
-		},
+				{
+					name: "Atom",
+					icon: "fa7-solid:atom",
+					url: "/atom/",
+          showName: false,
+        },
+      ],
+    },
 		// 壁纸轮播配置，横幅壁纸和全屏壁纸共享，仅在配置多张图片时生效
 		carousel: {
 			// 是否启用壁纸轮播；关闭时保持每次刷新随机显示一张
-			enable: false,
+			enable: true,
 			// 轮播切换间隔（毫秒）
 			interval: 5000,
 			// 过渡效果: 'fade' 渐变 | 'zoom' 缩放 | 'slide' 滑动 | 'kenburns' 旋转木马
