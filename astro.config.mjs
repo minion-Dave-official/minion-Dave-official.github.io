@@ -69,7 +69,7 @@ const adapter = process.env.CF_WORKERS
 
 // https://astro.build/config
 export default defineConfig({
-	site: siteConfig.site_url,
+	site: 'https://minion-dave-official.github.io',
 
 	base: "/",
 	trailingSlash: "always",
