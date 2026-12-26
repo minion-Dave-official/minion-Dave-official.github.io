@@ -100,7 +100,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 	links.push({
 		name: "Cydia Repo",
 		url: "/repo",
-		icon: "material-symbols:link",
+		icon: "fa7-brands:apple",
 	});
 
 	// 文档链接

@@ -243,7 +243,7 @@ export const siteConfig: SiteConfig = {
 		// 是否显示相关文章推荐
 		relatedPosts: true,
 		// 是否显示随机文章推荐
-		randomPosts: true,
+		randomPosts: false,
 		// OpenGraph图片功能，注意开启后要渲染很长时间，不建议本地调试的时候开启
 		generateOgImages: true,
 		// 沉浸阅读配置：电脑端文章详情页右下角按钮，进入后只留文章卡片+左侧目录
@@ -354,7 +354,7 @@ export const siteConfig: SiteConfig = {
 		// 订阅条目内容模式：
 		// - "full": 包含文章正文全文（默认）
 		// - "summary": 仅包含文章摘要/描述，不含正文，体积更小
-		contentMode: "full",
+		contentMode: "summary",
 	},
 
 	// 站点语言，在本配置文件顶部SITE_LANG定义

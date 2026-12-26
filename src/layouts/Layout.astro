@@ -16,21 +16,21 @@ import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
 import {
-  analyticsConfig,
-  backgroundWallpaper,
-  displaySettingsConfig,
-  expressiveCodeConfig,
-  musicPlayerConfig,
-  navbarMode,
-  profileConfig,
-  siteConfig,
+	analyticsConfig,
+	backgroundWallpaper,
+	displaySettingsConfig,
+	expressiveCodeConfig,
+	musicPlayerConfig,
+	navbarMode,
+	profileConfig,
+	siteConfig,
 } from "@/config";
 import {
-  BANNER_HEIGHT,
-  BANNER_HEIGHT_HOME,
-  BANNER_HEIGHT_NON_HOME,
-  BANNER_HEIGHT_NON_HOME_MIN,
-  PAGE_WIDTH,
+	BANNER_HEIGHT,
+	BANNER_HEIGHT_HOME,
+	BANNER_HEIGHT_NON_HOME,
+	BANNER_HEIGHT_NON_HOME_MIN,
+	PAGE_WIDTH,
 } from "@/constants/constants";
 import { defaultFavicons } from "@/constants/icon";
 import type { Favicon } from "@/types/config";
@@ -46,29 +46,29 @@ import "@/styles/variables.styl";
 import "@rehype-callouts-theme";
 
 interface Props {
-  title?: string;
-  description?: string;
-  lang?: string;
-  setOGTypeArticle?: boolean;
-  postSlug?: string;
-  postCoverImage?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
-  ogImageAlt?: string;
-  hasWallpaper?: boolean;
+	title?: string;
+	description?: string;
+	lang?: string;
+	setOGTypeArticle?: boolean;
+	postSlug?: string;
+	postCoverImage?: string;
+	ogImageWidth?: number;
+	ogImageHeight?: number;
+	ogImageAlt?: string;
+	hasWallpaper?: boolean;
 }
 
 let {
-  title,
-  description,
-  lang,
-  setOGTypeArticle,
-  postSlug,
-  postCoverImage,
-  ogImageWidth: propsOgImageWidth,
-  ogImageHeight: propsOgImageHeight,
-  ogImageAlt: propsOgImageAlt,
-  hasWallpaper = false,
+	title,
+	description,
+	lang,
+	setOGTypeArticle,
+	postSlug,
+	postCoverImage,
+	ogImageWidth: propsOgImageWidth,
+	ogImageHeight: propsOgImageHeight,
+	ogImageAlt: propsOgImageAlt,
+	hasWallpaper = false,
 } = Astro.props;
 
 // apply a class to the body element to decide the height of the banner, only used for initial page load
@@ -82,7 +82,7 @@ const configHue = siteConfig.themeColor.hue;
 
 // 获取导航栏透明模式配置（banner 模式专属）
 const navbarTransparentMode =
-  backgroundWallpaper.banner?.navbar?.transparentMode || "semi";
+	backgroundWallpaper.banner?.navbar?.transparentMode || "semi";
 // 判断是否应该显示顶部高光效果（只在 semifull 动态透明模式下显示）
 const shouldShowTopHighlight = navbarTransparentMode === "semifull";
 
@@ -97,28 +97,28 @@ const fullscreenLayout = backgroundWallpaper.fullscreen?.layout ?? "classic";
 // .float-panel（#translate-panel、#mobile-toc-panel）继承到。
 const NAVBAR_PANEL_MIN_BLUR = 2;
 const navbarPanelBlur = Math.max(
-  backgroundWallpaper.banner?.navbar?.blur ?? 20,
-  NAVBAR_PANEL_MIN_BLUR,
+	backgroundWallpaper.banner?.navbar?.blur ?? 20,
+	NAVBAR_PANEL_MIN_BLUR,
 );
 
 let pageTitle: string;
 if (title) {
-  pageTitle = `${title} - ${siteConfig.title}`;
+	pageTitle = `${title} - ${siteConfig.title}`;
 } else {
-  pageTitle = siteConfig.subtitle
-    ? `${siteConfig.title} - ${siteConfig.subtitle}`
-    : siteConfig.title;
+	pageTitle = siteConfig.subtitle
+		? `${siteConfig.title} - ${siteConfig.subtitle}`
+		: siteConfig.title;
 }
 
 const favicons: Favicon[] =
-  siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
+	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
 // apple-touch-icon：优先取 favicon 中的 png，否则取第一个
 const appleTouchIcon =
-  favicons.find((f) => f.src.toLowerCase().endsWith(".png")) ?? favicons[0];
+	favicons.find((f) => f.src.toLowerCase().endsWith(".png")) ?? favicons[0];
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
-  lang = `${siteConfig.lang}`;
+	lang = `${siteConfig.lang}`;
 }
 const siteLang = lang.replace("_", "-");
 
@@ -126,7 +126,7 @@ const siteLang = lang.replace("_", "-");
 const avatarUrl = await getAuthorAvatarUrl();
 // 作者个人页（/about/）绝对 URL，作为 Person.url
 const aboutUrl =
-  toAbsoluteUrl("/about/", siteConfig.site_url) ?? siteConfig.site_url;
+	toAbsoluteUrl("/about/", siteConfig.site_url) ?? siteConfig.site_url;
 // 站点 publisher logo（Organization.logo），用于首页 @graph 的 Organization 节点
 const siteLogo = await getSiteLogo();
 
@@ -139,17 +139,17 @@ let ogImageWidth: number | undefined;
 let ogImageHeight: number | undefined;
 const isGeneratedOg = siteConfig.post.generateOgImages && postSlug;
 if (isGeneratedOg) {
-  ogImageUrl = new URL(`/og/${postSlug}.png`, Astro.site).toString();
-  ogImageWidth = 1200;
-  ogImageHeight = 630;
+	ogImageUrl = new URL(`/og/${postSlug}.png`, Astro.site).toString();
+	ogImageWidth = 1200;
+	ogImageHeight = 630;
 } else if (postCoverImage) {
-  ogImageUrl = postCoverImage; // 已由文章页算成绝对 URL
-  ogImageWidth = propsOgImageWidth;
-  ogImageHeight = propsOgImageHeight;
+	ogImageUrl = postCoverImage; // 已由文章页算成绝对 URL
+	ogImageWidth = propsOgImageWidth;
+	ogImageHeight = propsOgImageHeight;
 } else if (siteLogo?.url) {
-  ogImageUrl = siteLogo.url;
-  ogImageWidth = siteLogo.width;
-  ogImageHeight = siteLogo.height;
+	ogImageUrl = siteLogo.url;
+	ogImageWidth = siteLogo.width;
+	ogImageHeight = siteLogo.height;
 }
 const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
@@ -161,8 +161,8 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
   <head>
     <meta charset="UTF-8" />
     <style is:inline>
-      @layer properties, theme, base, components, utilities;
-    </style>
+			@layer properties, theme, base, components, utilities;
+		</style>
     {analyticsConfig?.googleAnalyticsId && (
             <GoogleAnalytics analyticsId={analyticsConfig.googleAnalyticsId} />
     )}
@@ -233,8 +233,8 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
       content={description || siteConfig.description || pageTitle}
     />
 
-{
-isHomePageCheck && (
+    {
+      isHomePageCheck && (
         <script
           is:inline
           type="application/ld+json"
@@ -339,7 +339,7 @@ isHomePageCheck && (
           });
         })();
       </script>
-)}
+    )}
 
     <!-- Set the theme before the page is rendered to avoid a flash -->
     <script
@@ -539,7 +539,7 @@ isHomePageCheck && (
 
     <div id="progress-bar"></div>
 
-{/* 卡片样式：根据 localStorage 覆盖默认配置 */}
+    {/* 卡片样式：根据 localStorage 覆盖默认配置 */}
     <script is:inline define:vars={{
       defaultBorder: siteConfig.card?.border ?? false,
       defaultFollowTheme: siteConfig.card?.followTheme ?? false,
@@ -558,19 +558,19 @@ isHomePageCheck && (
     </script>
 
     <!-- 页面顶部渐变高光效果 - 只在full和semifull模式下显示 -->
-{shouldShowTopHighlight && <div class="top-gradient-highlight" />}
+    {shouldShowTopHighlight && <div class="top-gradient-highlight" />}
     <ConfigCarrier />
     <MusicManager />
     <slot />
 
     <!-- 播放器视图脚本：必须在 <slot /> 之后（解析到它时所有 widget 的 DOM 要已存在），
          且在 MusicManager 之后（swup 重跑按文档顺序，window.__fireflyMusic 得先就位） -->
-{(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && (
+    {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && (
       <MusicPlayerView />
     )}
 
     <!-- 悬浮歌词：底部居中三行歌词条，移动端时为一行，播放时出现，可点右侧 X 关闭 -->
-{musicPlayerConfig.showFloatingLyrics !== false && <FloatingLyrics />}
+    {musicPlayerConfig.showFloatingLyrics !== false && <FloatingLyrics />}
 
 
     <!-- Sakura Effect -->
@@ -587,44 +587,6 @@ isHomePageCheck && (
 
     <!-- GitHub 卡片客户端实时补全（forks/stars） -->
     <GithubCardManager />
-
-    <!-- Firefly Live2d 看板娘 -->
-    <style is:inline>
-      @media (max-width: 785px) {
-        #live2d,
-        .live2d-widget {
-          display: none !important;
-        }
-      }
-    </style>
-    <script is:inline>
-window.FireflyLive2DConfig = {
-  side: "left",
-  width: 378,
-  height: 378,
-  scale: 0.9,
-  offsetX: -20,
-  offsetY: 12,
-  allowTouch: true,
-  touchWidth: 182,
-  touchHeight: 154,
-  touchScale: 0.63,
-  touchOffsetX: -12,
-  touchOffsetY: 8,
-  dialogGap: 1,
-  pageTitleMessage: true,
-  returnMessage: "欢迎回来~",
-  linkHoverMessage: true,
-  linkHoverDelay: 1400,
-  linkLongPressDelay: 650,
-  idleMessageDelay: 90000,
-  homeUrl: "/",
-  profileUrl: "https://baike.baidu.com/item/流萤/63849747",
-  minWidth: 786,
-  debug: false
-};
-</script>
-    <script is:inline src="/Firefly-live2d-6.6.2/firefly-loader.js"></script>
   </body>
 </html>
 

@@ -2,8 +2,10 @@ packages:
   - '.'
 allowBuilds:
   esbuild: true
+  sharp: true
   workerd: true
 minimumReleaseAgeExclude:
   - rehype-code-group@2.0.1
 overrides:
   katex: "^0.19.1"
+  sharp: 0.35.6

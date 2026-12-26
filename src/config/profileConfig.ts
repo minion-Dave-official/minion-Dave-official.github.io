@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
 	name: "minion-Dave",
 
 	// 个人签名
-	bio: "个人签名该写点什么好呢.",
+	bio: "个人签名该写点什么好呢",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons
